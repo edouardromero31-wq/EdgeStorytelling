@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDGE - Strategic Storytelling for Founders</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+            color: #111827;
+            background: white;
+            line-height: 1.6;
+        }
+
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Animations */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 50;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(16px);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 5rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #374151;
+            font-size: 0.875rem;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #0066FF;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: #111827;
+            color: white;
+            padding: 0.625rem 1.5rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background: #1f2937;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background-image: 
+                linear-gradient(rgba(0, 102, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 102, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.5), white);
+        }
+
+        .hero-content {
+            position: relative;
+            max-width: 72rem;
+            margin: 0 auto;
+            padding: 8rem 2rem;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: #eff6ff;
+            border-radius: 9999px;
+            margin-bottom: 1.5rem;
+        }
+
+        .badge span {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #2563eb;
+        }
+
+        h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #0066FF 0%, #00D4FF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.25rem, 3vw, 1.5rem);
+            color: #6b7280;
+            max-width: 48rem;
+            margin: 0 auto 3rem;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-large {
+            padding: 1rem 2rem;
+            font-size: 1.125rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-dark {
+            background: #111827;
+            color: white;
+        }
+
+        .btn-dark:hover {
+            background: #1f2937;
+        }
+
+        .btn-light {
+            color: #111827;
+        }
+
+        .btn-light:hover {
+            background: #f9fafb;
+        }
+
+        /* Sections */
+        section {
+            padding: 8rem 2rem;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 5vw, 3.75rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            font-size: 1.25rem;
+            color: #6b7280;
+            max-width: 48rem;
+            margin: 0 auto 5rem;
+            text-align: center;
+        }
+
+        /* Grid */
+        .grid {
+            display: grid;
+            gap: 3rem;
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        }
+
+        /* Mission Cards */
+        .mission-card {
+            text-align: center;
+        }
+
+        .icon-box {
+            width: 4rem;
+            height: 4rem;
+            background: #eff6ff;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        .mission-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .mission-card p {
+            color: #6b7280;
+            line-height: 1.75;
+        }
+
+        /* Service Cards */
+        .service-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            border: 1px solid #f3f4f6;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .service-card .icon-box {
+            margin: 0 0 1.5rem 0;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .service-card .description {
+            color: #6b7280;
+            margin-bottom: 1.5rem;
+            line-height: 1.75;
+        }
+
+        .service-card ul {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .service-card li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            color: #374151;
+        }
+
+        .checkmark {
+            width: 1.25rem;
+            height: 1.25rem;
+            color: #2563eb;
+            flex-shrink: 0;
+            margin-top: 0.125rem;
+        }
+
+        .service-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #111827;
+            text-decoration: none;
+            font-weight: 500;
+            transition: gap 0.3s ease;
+        }
+
+        .service-link:hover {
+            gap: 1rem;
+        }
+
+        /* Why Edge Section */
+        .why-edge {
+            background: white;
+        }
+
+        .feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .feature-number {
+            width: 3rem;
+            height: 3rem;
+            background: #eff6ff;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .feature-number span {
+            color: #2563eb;
+            font-weight: 700;
+        }
+
+        .feature-item h4 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-item p {
+            color: #6b7280;
+            line-height: 1.75;
+        }
+
+        .stats-box {
+            background: #f9fafb;
+            border-radius: 1.5rem;
+            padding: 3rem;
+            border: 1px solid #f3f4f6;
+        }
+
+        .stat-item {
+            padding: 2rem 0;
+        }
+
+        .stat-item:not(:last-child) {
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .stat-value {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #6b7280;
+        }
+
+        /* Case Studies */
+        .case-study {
+            background: white;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            border: 1px solid #f3f4f6;
+        }
+
+        .case-image {
+            height: 16rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+        }
+
+        .case-content {
+            padding: 2.5rem;
+        }
+
+        .case-metrics {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .metric-value {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: #2563eb;
+            margin-bottom: 0.25rem;
+        }
+
+        .metric-label {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            padding: 0.25rem 0.75rem;
+            background: #f3f4f6;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            color: #374151;
+        }
+
+        /* About Section */
+        .about-image {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            border-radius: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .about-image .logo-large {
+            font-size: 5rem;
+            font-weight: 700;
+            color: #9ca3af;
+            margin-bottom: 1rem;
+        }
+
+        .about-image .tagline {
+            color: #6b7280;
+        }
+
+        .values-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .value-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .value-dot {
+            width: 0.5rem;
+            height: 0.5rem;
+            background: #2563eb;
+            border-radius: 50%;
+        }
+
+        .value-item span {
+            font-weight: 500;
+        }
+
+        /* CTA Footer */
+        .cta-footer {
+            background: #111827;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-footer::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(0, 102, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 102, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.2;
+        }
+
+        .cta-content {
+            position: relative;
+            max-width: 64rem;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .cta-footer h2 {
+            font-size: clamp(2.5rem, 5vw, 3.75rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-footer p {
+            font-size: 1.25rem;
+            color: #d1d5db;
+            max-width: 42rem;
+            margin: 0 auto 3rem;
+        }
+
+        .btn-white {
+            background: white;
+            color: #111827;
+        }
+
+        .btn-white:hover {
+            background: #f9fafb;
+        }
+
+        .footer-links {
+            margin-top: 3rem;
+            padding-top: 3rem;
+            border-top: 1px solid #374151;
+        }
+
+        .footer-nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            color: #9ca3af;
+            font-size: 0.875rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-nav a {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-nav a:hover {
+            color: white;
+        }
+
+        .copyright {
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+
+        /* Background Colors */
+        .bg-gray-50 {
+            background: #f9fafb;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 4rem 1rem;
+            }
+        }
+
+        /* Icon SVGs */
+        .icon-svg {
+            width: 2rem;
+            height: 2rem;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo font-serif">EDGE</div>
+            <div class="nav-links">
+                <a href="#services">Services</a>
+                <a href="#why">Why Edge</a>
+                <a href="#cases">Cases</a>
+                <a href="#about">About</a>
+                <a href="#contact" class="btn-primary">Work with us</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="badge">
+                <span>Strategic Storytelling for Founders</span>
+            </div>
+            <h1 class="font-serif">
+                Storytelling that<br>
+                <span class="gradient-text">builds empires.</span>
+            </h1>
+            <p class="hero-subtitle">
+                We help founders turn their ideas into influence — through YouTube, newsletters, and LinkedIn.
+            </p>
+            <div class="cta-buttons">
+                <a href="#contact" class="btn-large btn-dark">
+                    Work with Edge
+                    <svg class="icon-svg" style="width: 1.25rem; height: 1.25rem;" viewBox="0 0 24 24">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+                <a href="#services" class="btn-large btn-light">Explore Services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission / Credibility Block -->
+    <section>
+        <div class="container">
+            <div class="grid grid-3">
+                <div class="mission-card fade-in-section">
+                    <div class="icon-box">
+                        <svg class="icon-svg" style="color: #2563eb;" viewBox="0 0 24 24">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif">Research-Driven</h3>
+                    <p>Every narrative begins with deep competitive analysis, audience psychology, and strategic positioning research.</p>
+                </div>
+                <div class="mission-card fade-in-section">
+                    <div class="icon-box">
+                        <svg class="icon-svg" style="color: #2563eb;" viewBox="0 0 24 24">
+                            <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif">Long-Form Expertise</h3>
+                    <p>We specialize in the formats that build trust: 15+ minute YouTube videos, 2000-word newsletters, authority-building content.</p>
+                </div>
+                <div class="mission-card fade-in-section">
+                    <div class="icon-box">
+                        <svg class="icon-svg" style="color: #2563eb;" viewBox="0 0 24 24">
+                            <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif">Strategic Narrative</h3>
+                    <p>We don't just create content. We architect narratives that position you as the inevitable authority in your space.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="bg-gray-50">
+        <div class="container">
+            <div class="fade-in-section" style="margin-bottom: 5rem;">
+                <h2 class="section-title font-serif">Our Services</h2>
+                <p class="section-subtitle">Three platforms. One strategic narrative. Complete authority.</p>
+            </div>
+
+            <div class="grid grid-3">
+                <!-- YouTube Service -->
+                <div class="service-card fade-in-section">
+                    <div class="icon-box" style="background: #fef2f2;">
+                        <svg class="icon-svg" style="color: #dc2626;" viewBox="0 0 24 24">
+                            <path d="M23 7l-7 5 7 5V7z"/>
+                            <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif">YouTube Strategy</h3>
+                    <p class="description">Transform your expertise into authoritative long-form videos that build trust at scale.</p>
+                    <ul>
+                        <li>
+                            <span class="checkmark">✓</span>
+                            <span>Deep narrative research and competitive analysis</span>
+                        </li>
+                        <li>
+                            <span class="checkmark">✓</span>
+                            <span>15-30 minute script development</span>
+                        </li>
+                        <li>
+                            <span class="checkmark">✓</span>
+                            <span>Retention-optimized storytelling structure</span>
+                        </li>
+                        <li>
+                            <span class="checkmark">✓</span>
+                            <span>Performance analysis and iteration</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="service-link">
+                        Learn more
+                        <svg class="icon-svg" style="width: 1rem; height: 1rem;" viewBox="0 0 24 24">
+                            <polyline points="9 18 15 12 9 6"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Newsletter Service -->
+                <div class="service-card fade-in-section">
+                    <div class="icon-box">
+                        <svg class="icon-svg" style="color: #2563eb;" viewBox="0 0 24 24">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif">Premium Newsletter</h3>
+                    <p class="description">Thought-leadership essays that establish intellectual authority and deepen relationships.</p>
+                    <ul>
+                        <li>
+                            <span class="checkmark">✓</span>
+                            <span>2000+ word strategic essays</span>
+                        </li>
+                        <li>
+                            <span class="checkmark">✓</span>
+                            <span>Intellectual positioning and unique voice</span>
+                        </li>
+                        <li>
+                            <span class="checkmark">✓</span>
+                            <span>Personal insight architecture</span>
+                        </li>
+                        <li>
+                            <span class="checkmark">✓</span>
+                            <span>Consistent publishing cadence</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="service-link">
+                        Learn more
+                        <svg class="icon-svg" style="width: 1rem; height: 1rem;" viewBox="0 0 24 24">
+                            <polyline points="9 18 15 12 9 6"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- LinkedIn Service -->
+                <div class="service-card fade-in-section">
+                    <div class="icon-box">
+                        <svg class="icon-svg" style="color: #2563eb;" viewBox="0 0 24 24">
+                            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/>
+                            <circle cx="4" cy="4" r="2"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif">LinkedIn Authority</h3>
+                    <p class="description">High-authority posts that position you as the go-to expert in your industry.</p>
+                    <ul>
+                        <li>
+                            <span class="checkmark">✓</span>
+                            <span>Founder's POV strategic content</span>
+                        </li>
+                        <li>
+                            <span class="checkmark">✓</span>
+                            <span>Thought-leadership positioning</span>
+                        </li>
+                        <li>
+                            <span class="checkmark">✓</span>
+                            <span>Engagement-optimized formats</span>
+                        </li>
+                        <li>
+                            <span class="checkmark">✓</span>
+                            <span>Consistency engine and calendar</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="service-link">
+                        Learn more
+                        <svg class="icon-svg" style="width: 1rem; height: 1rem;" viewBox="0 0 24 24">
+                            <polyline points="9 18 15 12 9 6"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Edge Section -->
+    <section id="why" class="why-edge">
+        <div class="container">
+            <div class="grid grid-2" style="align-items: center;">
+                <div class="fade-in-section">
+                    <h2 class="font-serif" style="font-size: 3rem; margin-bottom: 1.5rem;">Why Edge wins</h2>
+                    <p style="font-size: 1.25rem; color: #6b7280; margin-bottom: 2rem; line-height: 1.75;">
+                        Most content agencies produce volume. We produce strategic narrative advantage.
+                    </p>
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <div class="feature-number">
+                                <span>01</span>
+                            </div>
+                            <div>
+                                <h4>Deep Strategic Research</h4>
+                                <p>Every project begins with 10-15 hours of competitive analysis, positioning research, and strategic narrative architecture before a single word is written.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-number">
+                                <span>02</span>
+                            </div>
+                            <div>
+                                <h4>Long-Form Mastery</h4>
+                                <p>We specialize in the formats that actually build trust: in-depth YouTube videos, comprehensive newsletters, and substantive LinkedIn content that goes beyond surface-level engagement.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-number">
+                                <span>03</span>
+                            </div>
+                            <div>
+                                <h4>Academic Rigor + Execution Speed</h4>
+                                <p>Business school-level strategic thinking meets founder-speed execution. We deliver comprehensive narrative strategies with the depth of a consulting firm and the agility of a creator studio.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in-section">
+                    <div class="stats-box">
+                        <div class="stat-item">
+                            <div class="stat-value font-serif">10x</div>
+                            <div class="stat-label">Authority positioning advantage over competitors producing surface-level content</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value font-serif">2000+</div>
+                            <div class="stat-label">Average word count per newsletter — building genuine intellectual authority</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value font-serif">15-30min</div>
+                            <div class="stat-label">YouTube video length — the format that separates experts from amateurs</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies Section -->
+    <section id="cases" class="bg-gray-50">
+        <div class="container">
+            <div class="fade-in-section" style="margin-bottom: 5rem;">
+                <h2 class="section-title font-serif">Strategic Narratives in Action</h2>
+                <p class="section-subtitle">Real results from founders who invested in long-form authority.</p>
+            </div>
+
+            <div class="grid grid-2">
+                <!-- Case Study 1 -->
+                <div class="case-study fade-in-section">
+                    <div class="case-image">
+                        <div style="text-align: center;">
+                            <svg class="icon-svg" style="width: 5rem; height: 5rem; color: #2563eb; margin-bottom: 1rem;" viewBox="0 0 24 24">
+                                <path d="M23 7l-7 5 7 5V7z"/>
+                                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                            </svg>
+                            <div style="font-size: 1.5rem; font-weight: 700;">Finance Entrepreneur</div>
+                        </div>
+                    </div>
+                    <div class="case-content">
+                        <h3 class="font-serif" style="font-size: 1.5rem; margin-bottom: 1rem;">From Zero to Authority</h3>
+                        <div class="case-metrics">
+                            <div>
+                                <div class="metric-value">0 → 12K</div>
+                                <div class="metric-label">Subscribers in 6 months</div>
+                            </div>
+                            <div>
+                                <div class="metric-value">23min</div>
+                                <div class="metric-label">Average view duration</div>
+                            </div>
+                        </div>
+                        <p style="color: #6b7280; margin-bottom: 1.5rem; line-height: 1.75;">
+                            Deep-dive technical tutorials and strategic breakdowns positioned this founder as the go-to expert in his niche, driving qualified enterprise leads directly from YouTube.
+                        </p>
+                        <div class="tags">
+                            <span class="tag">YouTube Strategy</span>
+                            <span class="tag">Long-Form Content</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case Study 2 -->
+                <div class="case-study fade-in-section">
+                    <div class="case-image" style="background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);">
+                        <div style="text-align: center;">
+                            <svg class="icon-svg" style="width: 5rem; height: 5rem; color: #9333ea; margin-bottom: 1rem;" viewBox="0 0 24 24">
+                                <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/>
+                                <circle cx="4" cy="4" r="2"/>
+                            </svg>
+                            <div style="font-size: 1.5rem; font-weight: 700;">CEO</div>
+                        </div>
+                    </div>
+                    <div class="case-content">
+                        <h3 class="font-serif" style="font-size: 1.5rem; margin-bottom: 1rem;">LinkedIn Authority Engine</h3>
+                        <div class="case-metrics">
+                            <div>
+                                <div class="metric-value" style="color: #9333ea;">8K → 87K</div>
+                                <div class="metric-label">Engagement on weekly posts</div>
+                            </div>
+                            <div>
+                                <div class="metric-value" style="color: #9333ea;">4.2%</div>
+                                <div class="metric-label">Engagement rate</div>
+                            </div>
+                        </div>
+                        <p style="color: #6b7280; margin-bottom: 1.5rem; line-height: 1.75;">
+                            Strategic thought-leadership posts transformed this CEO into an industry authority, driving 23+ partnership opportunities and positioning them as the go-to voice in their sector.
+                        </p>
+                        <div class="tags">
+                            <span class="tag">LinkedIn Strategy</span>
+                            <span class="tag">Founder's POV</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="grid grid-2" style="align-items: center;">
+                <div class="fade-in-section">
+                    <div class="about-image">
+                        <div class="logo-large font-serif">EDGE</div>
+                        <div class="tagline">Strategic Storytelling</div>
+                    </div>
+                </div>
+                <div class="fade-in-section">
+                    <h2 class="font-serif" style="font-size: 3rem; margin-bottom: 1.5rem;">Built for founders who think long-term</h2>
+                    <p style="font-size: 1.25rem; color: #6b7280; margin-bottom: 1.5rem; line-height: 1.75;">
+                        EDGE was founded on a simple insight: in a world of decreasing attention spans and increasing noise, depth wins.
+                    </p>
+                    <p style="color: #6b7280; margin-bottom: 1.5rem; line-height: 1.75;">
+                        While most agencies chase virality and vanity metrics, we build strategic narrative infrastructure. Our approach combines academic-level research rigor with founder-speed execution to create content that doesn't just get views — it builds empires.
+                    </p>
+                    <p style="color: #6b7280; margin-bottom: 2rem; line-height: 1.75;">
+                        We work with ambitious founders who understand that authority isn't built in 60-second clips. It's built through consistent, substantive, strategic storytelling across YouTube, newsletters, and LinkedIn.
+                    </p>
+                    <div class="values-list">
+                        <div class="value-item">
+                            <div class="value-dot"></div>
+                            <span>Clarity over cleverness</span>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-dot"></div>
+                            <span>Thinking over tactics</span>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-dot"></div>
+                            <span>Execution over theory</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Footer -->
+    <section id="contact" class="cta-footer">
+        <div class="cta-content" style="padding: 0 2rem;">
+            <div class="fade-in-section">
+                <h2 class="font-serif">Ready to build your narrative advantage?</h2>
+                <p>Stop competing on volume. Start dominating through strategic depth.</p>
+                <a href="mailto:Edouard.romero@edhec.com" class="btn-large btn-white">
+                    Start with a call
+                    <svg class="icon-svg" style="width: 1.5rem; height: 1.5rem;" viewBox="0 0 24 24">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+                <div class="footer-links">
+                    <div class="footer-nav">
+                        <a href="mailto:Edouard.romero@edhec.com">Edouard.romero@edhec.com</a>
+                    </div>
+                    <div class="copyright">
+                        © 2025 EDGE. Strategic storytelling for ambitious founders.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            // Fade-in animations on scroll
+            const sections = document.querySelectorAll('.fade-in-section');
+            sections.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                const isVisible = rect.top < window.innerHeight * 0.75;
+                if (isVisible) {
+                    section.classList.add('is-visible');
+                }
+            });
+        });
+
+        // Initial check for fade-in sections
+        window.dispatchEvent(new Event('scroll'));
+    </script>
+</body>
+</html>
